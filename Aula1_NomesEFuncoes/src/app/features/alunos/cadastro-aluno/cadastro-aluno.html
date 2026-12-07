@@ -1,0 +1,103 @@
+<div class="layout">
+  <section class="card area-formulario">
+    <app-page-header
+      titulo="Cadastro de aluno"
+      subtitulo="Reactive Forms + Angular Material (mat-form-field) + máscaras com ngx-mask."
+      tag="Material"
+    />
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="grade">
+        <!-- mat-form-field: rótulo flutuante, borda e mensagem de erro no padrão Material -->
+        <mat-form-field appearance="outline">
+          <mat-label>Nome completo</mat-label>
+          <input matInput formControlName="nome" placeholder="Ex.: Ana Souza" />
+          <mat-icon matPrefix>person</mat-icon>
+          <!-- mat-error só aparece quando o campo está inválido E foi tocado (ou o form enviado) -->
+          <mat-error>Informe o nome (mínimo 3 letras).</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="ana@email.com" />
+          <mat-icon matPrefix>mail</mat-icon>
+          <mat-error>Informe um e-mail válido.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefone</mat-label>
+          <!-- ngx-mask: "||" separa duas máscaras (fixo com 10 números ou celular com 11) -->
+          <input matInput formControlName="telefone" mask="(00) 0000-0000||(00) 00000-0000" inputmode="numeric" placeholder="(48) 99999-8888" />
+          <mat-icon matPrefix>call</mat-icon>
+          <mat-error>Use DDD + telefone (10 ou 11 números).</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Curso</mat-label>
+          <mat-select formControlName="curso">
+            @for (curso of cursos; track curso) {
+              <mat-option [value]="curso">{{ curso }}</mat-option>
+            }
+          </mat-select>
+          <mat-icon matPrefix>school</mat-icon>
+          <mat-error>Escolha um curso.</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="campo-cep">
+        <mat-label>CEP</mat-label>
+        <input matInput formControlName="cep" mask="00000-000" inputmode="numeric" placeholder="88010-000" />
+        <!-- botão DENTRO do campo, no final (matSuffix) -->
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="buscarCep()"
+          [disabled]="carregando()"
+          matTooltip="Buscar endereço pelo CEP"
+          aria-label="Buscar CEP"
+        >
+          <mat-icon>{{ carregando() ? 'hourglass_top' : 'search' }}</mat-icon>
+        </button>
+        <mat-hint>Digite o CEP e clique na lupa</mat-hint>
+        <mat-error>O CEP precisa ter 8 números.</mat-error>
+      </mat-form-field>
+      <!-- TODO 6 (parte B): no <p class="erro"> abaixo acrescente role="alert" -->
+      @if (erroCep()) { <p class="erro" role="alert">{{ erroCep() }} </p> }
+
+      <!-- TODO S9.1 (parte e): troque "e" por "encontrado" -->
+      @if (endereco(); as e) {
+        <div class="endereco">
+          <strong>Endereço encontrado</strong>
+          <span>{{ e.logradouro || 'Logradouro não informado' }} - {{ e.bairro }}</span>
+          <span>{{ e.localidade }} / {{ e.uf }} · CEP {{ e.cep }}</span>
+        </div>
+      }
+
+      <div class="acoes">
+        <button mat-flat-button type="submit"><mat-icon>save</mat-icon> Salvar cadastro</button>
+        <button mat-stroked-button type="button" (click)="limpar()">Limpar</button>
+      </div>
+    </form>
+  </section>
+
+  @if (alunoSalvo(); as aluno) {
+    <section class="card resumo area-resumo">
+      <app-page-header titulo="Resumo do cadastro" tag="Pipes" />
+      <dl>
+        <dt>Nome</dt>
+        <dd>{{ aluno.nome | uppercase }}</dd>
+        <dt>E-mail</dt>
+        <dd>{{ aluno.email }}</dd>
+        <dt>Telefone</dt>
+        <dd>{{ aluno.telefone }}</dd>
+        <dt>Curso</dt>
+        <dd>{{ aluno.curso }}</dd>
+        <dt>CEP</dt>
+        <dd>{{ aluno.cep | cep }}</dd>
+        <dt>Cadastrado em</dt>
+        <dd>{{ aluno.cadastradoEm | date: 'dd/MM/yyyy HH:mm' }}</dd>
+      </dl>
+    </section>
+  }
+</div>

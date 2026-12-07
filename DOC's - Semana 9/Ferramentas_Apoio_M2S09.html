@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ferramentas de apoio · S9</title><style>
+:root{--navy:#1b4f72;--navy-d:#123049;--zebra:#eef4f8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2933;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6}
+main{max-width:980px;margin:auto;padding:28px 34px}
+h1{color:var(--navy);text-align:center;font-size:27px;margin:0 0 4px;line-height:1.25}
+.sub{text-align:center;font-weight:bold;font-size:15.5px;margin:0 0 14px}
+.meta{font-size:12.8px;color:#37474f;border-bottom:1px solid #cfd8dc;padding-bottom:14px}
+h2{background:var(--navy);color:#fff;padding:9px 16px;border-radius:4px;font-size:17px;margin:30px 0 14px;break-after:avoid}
+h3{color:var(--navy-d);border-bottom:2px solid var(--navy);padding-bottom:4px;font-size:15.5px;margin:24px 0 10px;break-after:avoid}
+.arquivo{margin:0 0 8px;break-after:avoid}
+pre{background:#1e1e1e;color:#f8f8f2;padding:12px 14px;border-radius:6px;font-size:11.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{font-family:Consolas,Menlo,monospace}
+:not(pre)>code{background:var(--zebra);color:var(--navy-d);padding:1px 5px;border-radius:3px;font-size:12.6px}
+.nota,.atencao,.ok{border-left:5px solid var(--navy);border-radius:4px;padding:10px 14px;margin:12px 0;background:#eaf2f8;break-inside:avoid}
+.atencao{background:#fff3cd;border-color:#b26a00}
+.ok{background:#e8f5e9;border-color:#2e7d32}
+.titulo{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:12.8px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px}
+td{padding:7px 10px;border-bottom:1px solid #dfe5e8;vertical-align:top}
+tr:nth-child(even) td{background:var(--zebra)}
+tr{break-inside:avoid}
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure img{max-width:100%;border:1px solid #cfd8dc;border-radius:8px}
+figcaption{font-size:12.4px;color:#455a64;margin-top:4px}
+footer{margin-top:34px;border-top:1px solid #cfd8dc;padding-top:10px;font-size:11.5px;color:#546e7a;text-align:center}
+@media(max-width:600px){main{padding:18px 16px}table{display:block;overflow-x:auto}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}}
+</style></head><body><main><h1>Ferramentas de apoio · Semana 9</h1><p class="sub">Atalhos, comandos e consulta rápida</p><p class="meta">Deixe aberto durante as aulas</p><h2>Atalhos do VS Code</h2><table><tr><th>Atalho</th><th>Para quê</th></tr><tr><td><code>F2</code></td><td>renomear em todos os lugares</td></tr><tr><td><code>Ctrl + Shift + F</code></td><td>buscar no projeto (botão <code>.*</code> liga expressão regular)</td></tr><tr><td><code>F12</code> no código</td><td>ir para a definição</td></tr><tr><td><code>Shift + F12</code></td><td>ver quem usa</td></tr><tr><td><code>Shift + Alt + F</code></td><td>formatar o arquivo</td></tr><tr><td><code>Ctrl + .</code></td><td>correção rápida e importação automática</td></tr></table><h2>Comandos</h2><pre><code>ng test                      # observa e re-executa
+npm run test:ci              # uma vez, com cobertura
+npm run format               # formata (a partir da Aula 2)
+npm run format:check         # só confere
+ng serve -o
+ng build
+git diff --stat              # o que mudou
+git log --oneline            # histórico</code></pre><h2>Checklist de revisão de código</h2><table><tr><th>Pergunte</th><th>Sinal de problema</th></tr><tr><td>O nome diz o que é?</td><td><code>d</code>, <code>aux</code>, <code>dados</code>, <code>processar</code></td></tr><tr><td>A função faz uma coisa?</td><td>precisa de "e" para explicar; não cabe na tela</td></tr><tr><td>Há valores soltos?</td><td><code>3000</code>, <code>8</code>, <code>200</code> sem nome</td></tr><tr><td>O comentário ainda é verdade?</td><td>TODO antigo, código comentado</td></tr><tr><td>Dá para testar sem tela?</td><td>regra presa no componente, <code>Date.now()</code> escondido</td></tr><tr><td>Está repetido?</td><td>mesma condição ou chamada em vários lugares</td></tr><tr><td>E se falhar?</td><td><code>catch {}</code> vazio, mensagem técnica, sem tratamento</td></tr></table><h2>Mensagens de erro comuns</h2><table><tr><th>Mensagem</th><th>Causa provável</th></tr><tr><td><code>Property 'x' does not exist on type</code></td><td>nome antigo ficou no <code>.html</code> ou no spec</td></tr><tr><td><code>Cannot find name</code></td><td>faltou o import</td></tr><tr><td><code>NG0201: No provider found</code></td><td>o teste não entregou a dependência</td></tr><tr><td><code>NG0203: inject() must be called from an injection context</code></td><td><code>inject</code> fora de campo, construtor ou factory</td></tr><tr><td><code>SyntaxError ... JSON</code></td><td>texto salvo não é um JSON válido</td></tr></table><h2>Para estudar mais</h2><ul><li>Livro *Código Limpo*, Robert C. Martin (capítulos 2, 3, 4, 5 e 7).</li><li>Guia de estilo do Angular: <code>angular.dev/style-guide</code></li><li>Prettier: <code>prettier.io/docs</code></li><li>Tratamento de erros no Angular: <code>angular.dev/best-practices/error-handling</code></li></ul><footer>Desenvolvimento Front-End [Angular] T1 · SENAI/SC · Semana 9</footer></main></body></html>

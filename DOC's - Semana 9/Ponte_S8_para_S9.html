@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ponte S8 → S9</title><style>
+:root{--navy:#1b4f72;--navy-d:#123049;--zebra:#eef4f8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2933;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6}
+main{max-width:980px;margin:auto;padding:28px 34px}
+h1{color:var(--navy);text-align:center;font-size:27px;margin:0 0 4px;line-height:1.25}
+.sub{text-align:center;font-weight:bold;font-size:15.5px;margin:0 0 14px}
+.meta{font-size:12.8px;color:#37474f;border-bottom:1px solid #cfd8dc;padding-bottom:14px}
+h2{background:var(--navy);color:#fff;padding:9px 16px;border-radius:4px;font-size:17px;margin:30px 0 14px;break-after:avoid}
+h3{color:var(--navy-d);border-bottom:2px solid var(--navy);padding-bottom:4px;font-size:15.5px;margin:24px 0 10px;break-after:avoid}
+.arquivo{margin:0 0 8px;break-after:avoid}
+pre{background:#1e1e1e;color:#f8f8f2;padding:12px 14px;border-radius:6px;font-size:11.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{font-family:Consolas,Menlo,monospace}
+:not(pre)>code{background:var(--zebra);color:var(--navy-d);padding:1px 5px;border-radius:3px;font-size:12.6px}
+.nota,.atencao,.ok{border-left:5px solid var(--navy);border-radius:4px;padding:10px 14px;margin:12px 0;background:#eaf2f8;break-inside:avoid}
+.atencao{background:#fff3cd;border-color:#b26a00}
+.ok{background:#e8f5e9;border-color:#2e7d32}
+.titulo{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:12.8px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px}
+td{padding:7px 10px;border-bottom:1px solid #dfe5e8;vertical-align:top}
+tr:nth-child(even) td{background:var(--zebra)}
+tr{break-inside:avoid}
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure img{max-width:100%;border:1px solid #cfd8dc;border-radius:8px}
+figcaption{font-size:12.4px;color:#455a64;margin-top:4px}
+footer{margin-top:34px;border-top:1px solid #cfd8dc;padding-top:10px;font-size:11.5px;color:#546e7a;text-align:center}
+@media(max-width:600px){main{padding:18px 16px}table{display:block;overflow-x:auto}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}}
+</style></head><body><main><h1>Ponte da Semana 8 para a Semana 9</h1><p class="sub">O que você já tem e o que vai fazer agora</p><p class="meta">Leia antes da aula de segunda · 10 minutos</p><h2>Onde paramos</h2><div style="display:flex;gap:6px;align-items:stretch;margin:12px 0;break-inside:avoid"><div style="flex:1;border:2px solid var(--navy);background:var(--zebra);border-radius:10px;text-align:center;padding:10px 6px"><div style="font-size:26px">🧪</div><b>Unitários</b><div style="font-size:12px">TDD</div></div><div style="align-self:center;font-size:18px">➜</div><div style="flex:1;border:2px solid var(--navy);background:var(--zebra);border-radius:10px;text-align:center;padding:10px 6px"><div style="font-size:26px">🔗</div><b>Integração</b><div style="font-size:12px">peças juntas</div></div><div style="align-self:center;font-size:18px">➜</div><div style="flex:1;border:2px solid var(--navy);background:var(--zebra);border-radius:10px;text-align:center;padding:10px 6px"><div style="font-size:26px">♿</div><b>Acessibilidade</b><div style="font-size:12px">axe e teclado</div></div><div style="align-self:center;font-size:18px">➜</div><div style="flex:1;border:2px solid var(--navy);background:var(--zebra);border-radius:10px;text-align:center;padding:10px 6px"><div style="font-size:26px">✅</div><b>51 testes</b><div style="font-size:12px">verdes</div></div></div><h2>Para onde vamos</h2><p>Na Semana 8 os testes responderam <b>"funciona?"</b>. Na Semana 9 a pergunta é <b>"dá para entender e mudar?"</b>. Os testes são a proteção para mexer no código sem medo.</p><table><tr><th>Da Semana 8</th><th>Vira na Semana 9</th></tr><tr><td><code>CepPipe</code> corrigido com TDD</td><td>regra de CEP em funções reaproveitadas pelo cadastro</td></tr><tr><td>relógio falso em <code>tokenExpirado</code></td><td>o "agora" entra como parâmetro</td></tr><tr><td><code>HttpTestingController</code> falsifica a internet</td><td>armazenamento falso injetado no <code>AuthService</code></td></tr><tr><td>testes verdes</td><td>rede de segurança da refatoração</td></tr><tr><td>mensagens de erro acessíveis</td><td>mensagens de erro que dizem o que fazer</td></tr></table><h2>Confira antes de segunda</h2><p class="arquivo">📄 <b>Arquivo:</b> <code>terminal, na raiz do projeto-angular-sctec</code></p><pre><code>git status          # nada pendente
+ng test             # TOTAL: 51 SUCCESS
+ng build            # sem erros</code></pre><div class="atencao"><b class="titulo">Se os testes não estiverem verdes</b>avise no início da aula. A pasta <code>Aula1_NomesEFuncoes/src</code> já traz a Semana 8 resolvida.</div><h2>Palavras novas da semana</h2><table><tr><th>Palavra</th><th>Em uma frase</th></tr><tr><td>Clean Code</td><td>código que outra pessoa entende e muda com segurança</td></tr><tr><td>Refatorar</td><td>melhorar a forma sem mudar o comportamento</td></tr><tr><td>Número mágico</td><td>valor solto no código, sem nome</td></tr><tr><td>DRY</td><td>cada regra em um lugar só</td></tr><tr><td>Função pura</td><td>mesma entrada, mesma saída, sem efeitos</td></tr><tr><td>InjectionToken</td><td>"nome" para pedir uma dependência que pode ser trocada</td></tr><tr><td>ErrorHandler</td><td>lugar do Angular que recebe os erros não tratados</td></tr></table><footer>Desenvolvimento Front-End [Angular] T1 · SENAI/SC · Semana 9</footer></main></body></html>

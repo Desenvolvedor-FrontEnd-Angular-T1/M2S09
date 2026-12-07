@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aula 2 · Passo a passo</title><style>
+:root{--navy:#1b4f72;--navy-d:#123049;--zebra:#eef4f8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2933;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6}
+main{max-width:980px;margin:auto;padding:28px 34px}
+h1{color:var(--navy);text-align:center;font-size:27px;margin:0 0 4px;line-height:1.25}
+.sub{text-align:center;font-weight:bold;font-size:15.5px;margin:0 0 14px}
+.meta{font-size:12.8px;color:#37474f;border-bottom:1px solid #cfd8dc;padding-bottom:14px}
+h2{background:var(--navy);color:#fff;padding:9px 16px;border-radius:4px;font-size:17px;margin:30px 0 14px;break-after:avoid}
+h3{color:var(--navy-d);border-bottom:2px solid var(--navy);padding-bottom:4px;font-size:15.5px;margin:24px 0 10px;break-after:avoid}
+.arquivo{margin:0 0 8px;break-after:avoid}
+pre{background:#1e1e1e;color:#f8f8f2;padding:12px 14px;border-radius:6px;font-size:11.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{font-family:Consolas,Menlo,monospace}
+:not(pre)>code{background:var(--zebra);color:var(--navy-d);padding:1px 5px;border-radius:3px;font-size:12.6px}
+.nota,.atencao,.ok{border-left:5px solid var(--navy);border-radius:4px;padding:10px 14px;margin:12px 0;background:#eaf2f8;break-inside:avoid}
+.atencao{background:#fff3cd;border-color:#b26a00}
+.ok{background:#e8f5e9;border-color:#2e7d32}
+.titulo{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:12.8px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px}
+td{padding:7px 10px;border-bottom:1px solid #dfe5e8;vertical-align:top}
+tr:nth-child(even) td{background:var(--zebra)}
+tr{break-inside:avoid}
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure img{max-width:100%;border:1px solid #cfd8dc;border-radius:8px}
+figcaption{font-size:12.4px;color:#455a64;margin-top:4px}
+footer{margin-top:34px;border-top:1px solid #cfd8dc;padding-top:10px;font-size:11.5px;color:#546e7a;text-align:center}
+@media(max-width:600px){main{padding:18px 16px}table{display:block;overflow-x:auto}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}}
+</style></head><body><main><h1>Aula 2 · Passo a passo da prática</h1><p class="sub">Comentários, formatação e testabilidade</p><p class="meta"><b>08/12/2026 (terça)</b> · 19:00 às 22:00 · Repositório M2S09 → pasta <code>Aula2_ComentariosFormatacaoTestabilidade</code></p><div class="nota"><b class="titulo">🎯 Objetivo</b>tirar o ruído do código e tornar testável o que dependia do relógio, do navegador e da tela.</div><table><tr><th>Horário</th><th>Etapa</th></tr><tr><td>19:00</td><td>Revisão, comentários e formatação</td></tr><tr><td>19:55</td><td>TODO S9.1 e S9.2</td></tr><tr><td>20:30</td><td>Intervalo (volta 20:50)</td></tr><tr><td>20:50</td><td>Testabilidade</td></tr><tr><td>21:10</td><td>TODO S9.3 a S9.6</td></tr><tr><td>21:45</td><td>Fechamento</td></tr></table><h2>Etapa 0 · Salvar o que já existe</h2><p>Pare o <code>ng serve</code> (<code>Ctrl + C</code>). Abra o terminal do VS Code na raiz do seu <code>projeto-angular-sctec</code> (a pasta que tem o <code>angular.json</code>).</p><table><tr><th>Comando</th><th>O que faz</th></tr><tr><td><code>git status</code></td><td>Mostra o que mudou desde o último commit.</td></tr><tr><td><code>git add .</code></td><td>Prepara as alterações.</td></tr><tr><td><code>git commit -m "chore: antes da aula"</code></td><td>Cria um ponto de volta caso algo dê errado.</td></tr></table><h2>Etapa A · Trocar o src</h2><ol><li>No VS Code, apague a pasta <code>src</code> do seu projeto (o commit da Etapa 0 é o seu backup).</li><li>No repositório M2S09, copie <code>Aula2_ComentariosFormatacaoTestabilidade/src</code> e cole dentro do <code>projeto-angular-sctec</code>.</li><li>Rode <code>ng test</code>. Deixe a janela do Chrome aberta: os testes rodam de novo a cada vez que você salva.</li><li>Para achar a tarefa: <code>Ctrl + Shift + F</code> e busque <code>TODO S9.1</code>, <code>TODO S9.2</code> ...</li></ol><div class="atencao"><b class="titulo">Se você mudou algo por conta própria no seu projeto</b>Trocar o <code>src</code> substitui essas mudanças. Elas continuam no commit da Etapa 0: use <code>git diff HEAD~1</code> para recuperar o que quiser.</div><div class="ok"><b class="titulo">Placar inicial</b><b>5 vermelhos, 2 pulados e 66 verdes.</b></div><h2>Os TODOs</h2><h3>TODO S9.1 · Faxina nos comentários</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>vários arquivos</code></p><p><b>Por quê:</b> tarefas da Semana 8 já feitas continuam escritas como pendentes. Comentário velho engana.</p><ol><li><code>Ctrl + Shift + F</code>, ligue o botão <b>.</b>* (expressão regular) e busque <code>TODO \d \(</code>.</li><li>Leia cada resultado, confira que o código já faz o que ele pede e <b>apague o comentário</b> (não apague o código!).</li><li>Apague comentários que só repetem o código.</li><li>Acima de <code>filtrarCursos</code>, escreva o porquê:</li></ol><p class="arquivo">📄 <b>Arquivo:</b> <code>shared/utils/filtrar-cursos.ts</code></p><pre><code>/**
+ * Ignora acentos e maiúsculas porque quem busca no celular costuma digitar
+ * "analise" e precisa encontrar "Análise".
+ */
+export function filtrarCursos(cursos: Curso[], termo: string): Curso[] {</code></pre><div class="ok"><b class="titulo">✅ Como conferir</b>a busca por <code>TODO \d \(</code> não encontra nada. Passe o mouse sobre <code>filtrarCursos</code> em outro arquivo: o comentário aparece.</div><h3>TODO S9.2 · Formatação automática</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>package.json</code></p><p><b>Por quê:</b> o time não deve discutir espaço e aspas: a ferramenta decide.</p><p class="arquivo">📄 <b>Arquivo:</b> <code>package.json → "scripts"</code></p><pre><code>"format": "prettier --write \"src/**/*.{ts,html,scss}\"",
+"format:check": "prettier --check \"src/**/*.{ts,html,scss}\""</code></pre><p class="arquivo">📄 <b>Arquivo:</b> <code>terminal</code></p><pre><code>git add .
+git commit -m "docs: remove comentarios antigos"
+npm run format
+git diff --stat
+npm run format:check
+git add .
+git commit -m "style: aplica prettier"</code></pre><div class="nota"><b class="titulo">Dica de mercado</b>instale a extensão Prettier no VS Code e ligue <b>Format on Save</b>. O commit de formatação fica separado para a revisão não misturar assuntos.</div><div class="ok"><b class="titulo">✅ Como conferir</b><code>All matched files use Prettier code style!</code> Se algum <code>.html</code> ainda for listado, rode <code>npm run format</code> mais uma vez.</div><h3>TODO S9.3 · O relógio vira parâmetro</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>core/auth/auth-service.ts</code></p><p><b>Por quê:</b> quem usa <code>Date.now()</code> por dentro não deixa o teste escolher a data.</p><p>A assinatura já está pronta. Troque <code>Date.now()</code> por <code>agora</code> dentro da função:</p><pre><code>export function tokenExpirado(token: string, agora: number = Date.now()): boolean {
+  try {
+    const payloadBase64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(payloadBase64)) as { exp?: number };
+    return !payload.exp || payload.exp * 1000 &lt; agora;
+  } catch {
+    return true; // token malformado = expirado
+  }
+}</code></pre><div class="ok"><b class="titulo">✅ Como conferir</b>os 2 testes de <code>tokenExpirado com "agora" informado</code> ficam verdes.</div><h3>TODO S9.4 · Dependência que pode ser trocada</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>core/auth/auth-service.ts</code></p><p><b>Por quê:</b> com <code>localStorage</code> escrito direto, o teste suja o navegador e não controla o que existe salvo.</p><ol><li>Veja o arquivo pronto <code>core/auth/armazenamento.ts</code>.</li><li>No <code>AuthService</code>, crie o campo e o import.</li><li>Troque <b>todos</b> os <code>localStorage.</code> da classe por <code>this.armazenamento.</code>.</li></ol><pre><code>import { ARMAZENAMENTO } from './armazenamento';
+
+private armazenamento = inject(ARMAZENAMENTO);</code></pre><div class="atencao"><b class="titulo">Ordem dos campos</b>declare <code>armazenamento</code> <b>antes</b> do <code>constructor()</code>, junto com os outros <code>inject(...)</code>.</div><div class="ok"><b class="titulo">✅ Como conferir</b>os testes de "AuthService · sessão salva" ficam verdes.</div><h3>TODO S9.5 · Tirar a regra de dentro da tela</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>features/admin/painel-admin/criar-curso.ts e painel-admin.ts</code></p><p><b>Por quê:</b> para testar a regra não deveria ser preciso montar a página.</p><p class="arquivo">📄 <b>Arquivo:</b> <code>criar-curso.ts</code></p><pre><code>export type DadosDoCurso = Omit&lt;Curso, 'id' | 'imagem'&gt;;
+
+export function criarCurso(dados: DadosDoCurso, id: number): Curso {
+  return { ...dados, id, imagem: `https://picsum.photos/seed/${id}/800/450` };
+}</code></pre><p class="arquivo">📄 <b>Arquivo:</b> <code>painel-admin.ts</code></p><pre><code>import { criarCurso } from './criar-curso';
+
+// dentro de adicionarCurso():
+const curso = criarCurso(this.form.getRawValue(), Date.now());</code></pre><div class="ok"><b class="titulo">✅ Como conferir</b>os 3 testes de <code>criarCurso</code> ficam verdes.</div><h3>TODO S9.6 · Escrever dois testes</h3><p class="arquivo">📄 <b>Arquivo:</b> <code>shared/utils/formatar-quantidade.spec.ts</code></p><p><b>Por quê:</b> o nome do teste documenta a regra e avisa quando ela muda.</p><p>Tente sozinho antes de olhar. Apague o <code>pending()</code> e escreva Arrange, Act, Assert.</p><p class="arquivo">📄 <b>Arquivo:</b> <code>uma solução possível</code></p><pre><code>it('usa o plural quando é zero', () =&gt; {
+  expect(formatarQuantidade(0, 'curso', 'cursos')).toBe('0 cursos');
+});
+
+it('funciona com outra palavra, como "inscrição"', () =&gt; {
+  expect(formatarQuantidade(2, 'inscrição', 'inscrições')).toBe('2 inscrições');
+});</code></pre><div class="ok"><b class="titulo">✅ Como conferir</b><b>73 verdes e nenhum pulado.</b> Faça um teste falhar de propósito para ver a mensagem e desfaça.</div><h2>Etapa final · Conferir e salvar</h2><pre><code>ng build
+git add .
+git commit -m "test: torna sessao e criacao de curso testaveis"
+git push</code></pre><footer>Desenvolvimento Front-End [Angular] T1 · SENAI/SC · Semana 9</footer></main></body></html>

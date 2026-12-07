@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exercício avaliativo prático · Semana 9</title><style>
+:root{--navy:#1b4f72;--navy-d:#123049;--zebra:#eef4f8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2933;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6}
+main{max-width:980px;margin:auto;padding:28px 34px}
+h1{color:var(--navy);text-align:center;font-size:27px;margin:0 0 4px;line-height:1.25}
+.sub{text-align:center;font-weight:bold;font-size:15.5px;margin:0 0 14px}
+.meta{font-size:12.8px;color:#37474f;border-bottom:1px solid #cfd8dc;padding-bottom:14px}
+h2{background:var(--navy);color:#fff;padding:9px 16px;border-radius:4px;font-size:17px;margin:30px 0 14px;break-after:avoid}
+h3{color:var(--navy-d);border-bottom:2px solid var(--navy);padding-bottom:4px;font-size:15.5px;margin:24px 0 10px;break-after:avoid}
+.arquivo{margin:0 0 8px;break-after:avoid}
+pre{background:#1e1e1e;color:#f8f8f2;padding:12px 14px;border-radius:6px;font-size:11.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{font-family:Consolas,Menlo,monospace}
+:not(pre)>code{background:var(--zebra);color:var(--navy-d);padding:1px 5px;border-radius:3px;font-size:12.6px}
+.nota,.atencao,.ok{border-left:5px solid var(--navy);border-radius:4px;padding:10px 14px;margin:12px 0;background:#eaf2f8;break-inside:avoid}
+.atencao{background:#fff3cd;border-color:#b26a00}
+.ok{background:#e8f5e9;border-color:#2e7d32}
+.titulo{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:12.8px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px}
+td{padding:7px 10px;border-bottom:1px solid #dfe5e8;vertical-align:top}
+tr:nth-child(even) td{background:var(--zebra)}
+tr{break-inside:avoid}
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure img{max-width:100%;border:1px solid #cfd8dc;border-radius:8px}
+figcaption{font-size:12.4px;color:#455a64;margin-top:4px}
+footer{margin-top:34px;border-top:1px solid #cfd8dc;padding-top:10px;font-size:11.5px;color:#546e7a;text-align:center}
+@media(max-width:600px){main{padding:18px 16px}table{display:block;overflow-x:auto}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}}
+</style></head><body><main><h1>Exercício avaliativo prático · Semana 9</h1><p class="sub">Código entregue com pressa</p><p class="meta">Módulo 2 · Semana 9 · <b>Valor: 10 pontos</b> nesta atividade</p><div class="nota"><b class="titulo">🎯 Objetivo</b>mostrar, no seu <code>projeto-angular-sctec</code>, que você sabe limpar um código sem mudar o que ele faz e tratar uma falha de verdade. <b>Individual.</b> Ponto de partida: o projeto ao fim da Aula 3 (88 testes).</div><h2>A situação</h2><p>Uma pessoa do time entregou um resumo para a página <b>Minhas inscrições</b>. Funciona, mas ninguém quer mexer. O texto que aparece na tela deve continuar o mesmo:</p><pre><code>1 curso · 80 h · Trilha inicial · previsão: 11/02/2027      (quando "hoje" é 10/12/2026)</code></pre><h2>Preparação</h2><ol><li>Copie <code>Exercicio_Avaliativo/resumo-inscricoes.ts</code> (repositório M2S09) para <code>src/app/features/inscricoes/minhas-inscricoes/</code>.</li><li>Ligue o resumo na página com as linhas abaixo, rode <code>ng serve</code> e confira na tela.</li><li>Commit: <code>feat: adiciona resumo das inscricoes</code>.</li></ol><p class="arquivo">📄 <b>Arquivo:</b> <code>minhas-inscricoes.ts</code></p><pre><code>import { res } from './resumo-inscricoes';
+
+protected readonly resumo = computed(() =&gt; res(this.cursos(), new Date()));</code></pre><p class="arquivo">📄 <b>Arquivo:</b> <code>minhas-inscricoes.html (dentro do @if, antes da lista)</code></p><pre><code>&lt;p class="aviso"&gt;{{ resumo() }}&lt;/p&gt;</code></pre><p class="arquivo">📄 <b>Arquivo:</b> <code>o código recebido</code></p><pre><code>// resumo-inscricoes.ts - código que "funciona", entregue por alguém com pressa.
+// Exercício avaliativo da Semana 9: deixe este arquivo limpo, testado e legível.
+// NÃO mude o texto que aparece na tela.
+
+// função do resumo
+export function res(l: any[], d: Date) {
+  // total
+  let x = 0;
+  for (let i = 0; i &lt; l.length; i++) {
+    x = x + l[i].cargaHoraria; // soma
+  }
+  // verifica
+  if (l.length &gt; 0) {
+    var s = '';
+    if (x &gt;= 200) {
+      s = 'Trilha avançada';
+    } else {
+      if (x &gt;= 100) {
+        s = 'Trilha intermediária';
+      } else {
+        s = 'Trilha inicial';
+      }
+    }
+    let w = Math.ceil(x / 9); // semanas
+    var p = new Date(d.getTime() + w * 7 * 24 * 60 * 60 * 1000);
+    // console.log(p);
+    return l.length + (l.length == 1 ? ' curso' : ' cursos') + ' · ' + x + ' h · ' + s + ' · previsão: ' + p.toLocaleDateString('pt-BR');
+  } else {
+    return '';
+  }
+}</code></pre><h2>Faça cada parte nesta ordem</h2><h3>Parte 1 · Rede de segurança (2,0 pontos)</h3><p>Crie <code>resumo-inscricoes.spec.ts</code> <b>antes de mudar o código</b>, usando <code>src/testing/cursos-falsos.ts</code> e uma data fixa:</p><ul><li>sem cursos: texto vazio;</li><li>1 curso com menos de 100 h: frase completa;</li><li>a partir de 100 h: "Trilha intermediária";</li><li>a partir de 200 h: "Trilha avançada".</li></ul><p>Commit com os 4 testes verdes sobre o código antigo.</p><h3>Parte 2 · Código limpo (4,0 pontos)</h3><ul><li>nomes que revelam a intenção (função, parâmetros e variáveis), sem <code>any</code>;</li><li>funções pequenas, cada uma com um trabalho, com retorno antecipado;</li><li>constantes nomeadas no lugar dos números;</li><li>sem comentários que repetem o código e sem código comentado;</li><li>reaproveitar <code>formatarQuantidade</code> em vez de repetir a regra do plural;</li><li><code>npm run format:check</code> aprovado.</li></ul><h3>Parte 3 · Tratar erros na busca de CEP (3,0 pontos)</h3><ul><li><code>CepService</code>: desistir após <b>8 segundos</b> sem resposta (operador <code>timeout</code> do RxJS), com o tempo em uma constante;</li><li>cadastro: usar <code>mensagemDeErroHttp</code> com a mensagem padrão <code>Não foi possível consultar o CEP.</code>;</li><li>testar o erro 500 e a demora (dica: <code>jasmine.clock()</code>), vendo o teste falhar primeiro.</li></ul><h3>Parte 4 · Entrega (1,0 ponto)</h3><ul><li><code>npm run test:ci</code> e <code>ng build</code> sem falhas;</li><li>commits pequenos e com mensagens claras;</li><li>no <code>README.md</code>, três linhas: qual problema do código original era o pior, e por quê;</li><li>entregar no AVA o <b>link do repositório</b>, dentro do prazo indicado lá.</li></ul><h2>Rubrica</h2><table><tr><th>Critério</th><th>Pleno</th><th>Parcial</th><th>Não atendido</th></tr><tr><td>Testes antes (2,0)</td><td>4 casos, com commit anterior à refatoração</td><td>casos incompletos ou escritos depois</td><td>sem testes</td></tr><tr><td>Código limpo (4,0)</td><td>todos os itens, texto da tela igual</td><td>parte dos itens</td><td>código praticamente igual ou comportamento alterado</td></tr><tr><td>Erros (3,0)</td><td>timeout, mensagens e 2 testes</td><td>só parte</td><td>sem tratamento novo</td></tr><tr><td>Entrega (1,0)</td><td>suíte e build verdes, commits claros</td><td>falhas pontuais</td><td>não executa</td></tr></table><h2>Regras</h2><p>Não use <code>xit</code>, <code>fit</code>, <code>any</code> ou <code>// @ts-ignore</code>. Consultar o material é permitido; o código precisa ser seu e você deve saber explicá-lo.</p><footer>Desenvolvimento Front-End [Angular] T1 · SENAI/SC · Semana 9</footer></main></body></html>

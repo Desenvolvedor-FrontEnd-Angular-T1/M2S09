@@ -1,0 +1,103 @@
+// header.scss - continua MOBILE-FIRST (Aula 2). A cor da toolbar vem do override no styles.scss.
+@use 'mixins' as *;
+
+// TODO 5 (parte C): dentro de .topo acrescente  --foco: var(--branco);  (fundo azul = foco branco)
+.topo {
+  // a mat-toolbar tem altura fixa; liberamos para o menu quebrar linha no celular
+  height: auto;
+  min-height: 64px;
+  padding: espaco(1) espaco(2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: espaco(1);
+  white-space: normal;
+  --foco: var(--branco);
+
+  @include a-partir-de(md) {
+    padding: espaco(1) espaco(3);
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.3;
+
+  strong { display: block; font-size: 18px; }
+  small { display: none; color: #cfe2f5; font-size: 12px; font-weight: 400; }
+
+  @include a-partir-de(sm) {
+    small { display: block; }
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--laranja);
+  color: var(--branco);
+  font-weight: 700;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+}
+
+.menu-toggle {
+  color: var(--branco);
+
+  @include a-partir-de(md) {
+    display: none;
+  }
+}
+
+nav {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding-bottom: espaco(1);
+
+  &.aberto { display: flex; }
+
+  a {
+    color: #dce9f7;
+    justify-content: flex-start;
+
+    &.ativo {
+      background: var(--branco);
+      color: var(--azul);
+    }
+  }
+
+  @include a-partir-de(md) {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+}
+
+// Semana 7 · Aula 2: usuário logado no menu
+.usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: espaco(1);
+  padding: 0 espaco(1);
+  color: var(--branco);
+  font-size: 14px;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--azul-claro);
+  }
+}
+
+nav button { color: #dce9f7; justify-content: flex-start; }
